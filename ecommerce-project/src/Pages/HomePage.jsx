@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Header } from '../components/Header';
 import './HomePage.css'
 import axios from 'axios';
+import { money } from '../utils/money'
 
 export function HomePage({ cart }) {
     //takes data from backend url once saves and saves it inside products
@@ -44,7 +45,7 @@ export function HomePage({ cart }) {
                                 </div>
 
                                 <div className="product-price">
-                                    ${(product.priceCents / 100).toFixed(2)}
+                                    {money(product.priceCents)}
                                 </div>
 
                                 <div className="product-quantity-container">
